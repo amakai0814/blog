@@ -1,0 +1,664 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap');
+
+/*
+Theme Name: blog-sample
+Author: Kaito Amano
+Description: WordPressを学んで、最初のテーマです。
+Version: 1.0
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: Amano-blog
+*/
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #F5F5F5;
+    background-color: #0c101d;
+    background-image: url(./images/background.png), url(./images/background.png);
+    background-position: 0 0, 20px 20px;
+    background-size: contain;
+    font-size: 16px;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    line-height: 1.8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+.inner {
+    width: 85%;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header (共通) */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 0;
+    background-color: rgba(12, 16, 29, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+}
+
+header .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 a {
+    font-size: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.05em;
+    color: #F5F5F5;
+    text-decoration: none;
+}
+
+/* ナビゲーション基本設定 */
+.gnav {
+    display: none;
+}
+
+.gnav ul {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+/* リンク要素の位置基準・インラインブロック化 */
+.gnav a,
+.sm a {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    color: #F5F5F5;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* 線 */
+.gnav a::after,
+.sm a::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: -5%;
+    width: 110%;
+    height: 3px;
+    background: linear-gradient(90deg,
+            rgba(245, 245, 245, 0.9) 0%,
+            rgba(245, 245, 245, 1) 75%,
+            rgba(245, 245, 245, 0.6) 90%,
+            transparent 100%);
+    border-radius: 2px 50% 100% 2px;
+    box-shadow:
+        1px -1px 2px rgba(255, 255, 255, 0.7),
+        2px -2px 4px rgba(255, 255, 255, 0.4);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+    pointer-events: none;
+}
+
+/* ホバー・ */
+.gnav a:hover::after,
+.gnav a:active::after,
+.sm a:hover::after,
+.sm a:active::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.menu {
+    display: block;
+    width: 33px;
+    cursor: pointer;
+}
+
+h2,
+.section-title {
+    margin-bottom: 40px;
+    padding-bottom: 8px;
+    font-size: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid #F5F5F5;
+    position: relative;
+    font-weight: normal;
+}
+
+h2::after,
+.section-title::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    bottom: -15px;
+    width: 30px;
+    height: 30px;
+    background: url("./images/アセット 37.png") no-repeat center / contain;
+}
+
+.sparkle-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    color: #F5F5F5;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(245, 245, 245, 0.6);
+    position: relative;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.sparkle-btn::before,
+.sparkle-btn::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: url("./images/アセット 37.png") no-repeat center / contain;
+    transition: transform 0.35s ease, filter 0.35s ease;
+    pointer-events: none;
+}
+
+.sparkle-btn::before {
+    top: -6px;
+    left: -6px;
+}
+
+.sparkle-btn::after {
+    bottom: -6px;
+    right: -6px;
+}
+
+.sparkle-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, rgba(30, 40, 70, 0.6) 0%, rgba(15, 20, 38, 0.8) 100%);
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 4px 15px rgba(255, 255, 255, 0.15),
+        inset 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.sparkle-btn:hover::before {
+    transform: translate(-2px, -2px) scale(1.2);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+.sparkle-btn:hover::after {
+    transform: translate(2px, 2px) scale(1.2);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+.view-more {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+}
+
+/* PROFILE セクション (共通) */
+.profile-section {
+    padding: 40px 0 60px;
+}
+
+.profile-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-box .selfie {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-box .selfie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-detail {
+    width: 100%;
+}
+
+.profile-detail .info {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.profile-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.sns-list {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.sns-list img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Footer */
+footer {
+    padding: 65px 0;
+    background-color: #2157aa;
+    text-align: center;
+}
+
+footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+}
+
+/* index.html */
+.mv {
+    padding-top: 85px;
+    width: 100%;
+}
+
+.main_visual {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+/* BLOG セクション */
+.BLOG {
+    padding: 60px 0;
+}
+
+.posts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    justify-items: center;
+}
+
+.post {
+    width: 100%;
+    max-width: 300px;
+}
+
+.post-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #d9d9d9;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.post-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post .title {
+    font-size: clamp(14px, 2vw, 16px);
+    text-align: left;
+}
+
+.post .day {
+    margin-top: 8px;
+    font-size: 13px;
+    text-align: right;
+    color: rgba(245, 245, 245, 0.7);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.pagination .arrow img {
+    width: 100px;
+    cursor: pointer;
+}
+
+.pagination .line {
+    display: inline-block;
+    width: 80px;
+    height: 1px;
+    background-color: #F5F5F5;
+}
+
+.pagination .arrow.is-disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.posts .post {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.posts .post:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* CATEGORY セクション */
+.CATEGORY {
+    padding: 40px 0 60px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* single.html */
+.article-page {
+    padding-top: 140px;
+    margin-bottom: 80px;
+}
+
+.article-content h2 {
+    margin-top: 60px;
+    margin-bottom: 30px;
+}
+
+.article-content p {
+    margin-bottom: 25px;
+}
+
+.article-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.article-header .title {
+    font-size: clamp(22px, 3.5vw, 32px);
+    margin-bottom: 40px;
+    font-weight: normal;
+}
+
+.article-header .lead {
+    font-size: clamp(14px, 1.8vw, 16px);
+    line-height: 2.2;
+    margin-bottom: 60px;
+}
+
+.company-title {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: normal;
+    position: relative;
+    display: inline-block;
+    padding-right: 15px;
+}
+
+.article-visual {
+    width: 100%;
+    margin-bottom: 70px;
+}
+
+.article-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.article-content {
+    text-align: center;
+    margin-bottom: 90px;
+}
+
+.article-content .sub-heading {
+    font-size: clamp(18px, 2.5vw, 22px);
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.quote-box {
+    font-size: clamp(13px, 1.6vw, 15px);
+    line-height: 2.2;
+    margin-bottom: 40px;
+}
+
+.article-content .body-text {
+    font-size: clamp(13px, 1.8vw, 15px);
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.btn-wrap {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.article-page .article-header,
+.article-page .article-content {
+    text-align: left;
+}
+
+.article-content .day {
+    text-align: right;
+    margin-top: 40px;
+    color: #666;
+    margin-bottom: -30px;
+}
+
+/* SUMMARY セクション */
+.summary-section {
+    margin-bottom: 90px;
+}
+
+.summary-text p {
+    font-size: clamp(13px, 1.6vw, 15px);
+    line-height: 2.2;
+    text-align: justify;
+}
+
+.article-category {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+.comment-section {
+    margin-top: 0;
+    margin-bottom: 40px;
+    padding-top: 0;
+    border-top: none;
+}
+
+.comments-title {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.comment-list li {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+.comment-form-comment textarea,
+.comment-form-author input,
+.comment-form-email input,
+.comment-form-url input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+.comment-form .form-submit {
+    margin-top: 20px;
+}
+
+.form-submit input[type="submit"] {
+    background: #333;
+    color: #fff;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.form-submit input[type="submit"]:hover {
+    opacity: 0.8;
+}
+
+/* スマホ用ドロワーメニュー */
+.sm {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgba(34, 49, 52, 0.8);
+    z-index: 999;
+    text-align: center;
+    border-top: solid 0.5px rgba(255, 255, 255, 0.6);
+}
+
+/* 404 */
+.error-page {
+    padding-top: 100px;
+}
+
+.error-hero {
+    text-align: center;
+    padding: 60px 0 80px;
+}
+
+.error-code {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: bold;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: #F5F5F5;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4), 0 0 40px rgba(33, 87, 170, 0.6);
+    margin-bottom: 10px;
+}
+
+.error-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    letter-spacing: 0.15em;
+    border-bottom: none;
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+.error-title::after {
+    display: none;
+}
+
+.error-message {
+    font-size: clamp(13px, 1.8vw, 15px);
+    line-height: 2 vote;
+    color: rgba(245, 245, 245, 0.8);
+    margin-bottom: 40px;
+}
+
+.error-btn-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+/* プロフィール詳細ページ */
+.profile-sub-block {
+    margin-top: 25px;
+}
+
+.profile-sub-block h3 {
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    color: #F5F5F5;
+    border-bottom: none;
+}
+
+.profile-sub-block p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+    color: rgba(245, 245, 245, 0.9);
+}
+
+@media (min-width: 780px) {
+    .sm {
+        display: none;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    .gnav {
+        display: block;
+        margin-left: auto;
+    }
+
+    .posts {
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(15px, 2.5vw, 30px);
+    }
+
+    .post {
+        max-width: 100%;
+    }
+
+    .profile-box {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 45px;
+    }
+
+    .profile-box .selfie {
+        width: 180px;
+        height: 180px;
+    }
+
+    .profile-detail {
+        flex: 1;
+    }
+}
