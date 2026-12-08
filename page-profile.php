@@ -13,7 +13,7 @@ get_header();
         <div class="profile-box">
             <!-- プロフィール画像 -->
             <div class="selfie">
-                <img src="<?php echo esc_url(get_theme_file_uri('/images/アセット 36.png')); ?>" alt="天野 海翔">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/profile-photo.webp')); ?>" width="534" height="534" decoding="async" alt="天野 海翔">
             </div>
 
             <!-- プロフィール詳細 -->
@@ -36,7 +36,7 @@ get_header();
 
                     <p><strong>【アーティスト】</strong><br>
                         Eveくんとヨルシカがだいすきです。<br>
-                        好きな曲：Eveくん（心海、feel like） / ヨルシカ（エルマ、雨とカプチーノ）</p>
+                        好きな曲：Eveくん（心海、ショートアンブレラ） / ヨルシカ（エルマ、雨とカプチーノ）</p>
 
                     <p><strong>【ゲーム】</strong><br>
                         音ゲーやFPSを中心にプレイしています。（VALORANT, Apex Legends, League of Legends, Overwatch 2 など）<br>
@@ -44,10 +44,7 @@ get_header();
                 </div>
 
                 <div class="profile-footer">
-                    <ul class="sns-list">
-                        <li><a href="#" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('/images/logo-white.png')); ?>" alt="X"></a></li>
-                        <li><a href="#" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('/images/Instagram_Glyph_White.png')); ?>" alt="Instagram"></a></li>
-                    </ul>
+                    <?php get_template_part('template-parts/profile-links'); ?>
                     <a href="<?php echo esc_url(home_url('/')); ?>" class="sparkle-btn view-more">HOMEへ戻る</a>
                 </div>
             </div>

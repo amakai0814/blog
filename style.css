@@ -1,5 +1,4 @@
 @charset "UTF-8";
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap');
 
 /*
 Theme Name: blog-sample
@@ -21,9 +20,9 @@ html {
 body {
     color: #F5F5F5;
     background-color: #0c101d;
-    background-image: url(./images/background.png), url(./images/background.png);
+    background-image: url(./images/background.png.webp), url(./images/background.png.webp);
     background-position: 0 0, 20px 20px;
-    background-size: contain;
+    background-size: 120% auto;
     font-size: 16px;
     font-family: "Zen Kaku Gothic New", sans-serif;
     line-height: 1.8;
@@ -121,16 +120,80 @@ h1 a {
 /* ホバー・ */
 .gnav a:hover::after,
 .gnav a:active::after,
+.gnav a[aria-current="page"]::after,
 .sm a:hover::after,
-.sm a:active::after {
+.sm a:active::after,
+.sm a[aria-current="page"]::after {
     opacity: 1;
     transform: scaleX(1);
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    width: min(100%, 250px);
+    margin-inline: auto;
+    font-size: 16px;
+}
+
+.search-field,
+.search-submit {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid #a8b4c9;
+    border-radius: 5px;
+    color: #f5f5f5;
+}
+
+.search-field {
+    width: 100%;
+    min-width: 0;
+    background-color: #0c101d;
+}
+
+.search-field::placeholder {
+    color: #b8c2d4;
+    opacity: 1;
+}
+
+.search-submit {
+    background-color: #2157aa;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.search-field:focus-visible,
+.search-submit:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 2px;
+}
+
+.sm .search-form {
+    margin-block: 8px 12px;
 }
 
 .menu {
     display: block;
     width: 33px;
+}
+
+.menu-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    color: #f5f5f5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid #f5f5f5;
+    outline-offset: 4px;
 }
 
 h2,
@@ -270,6 +333,35 @@ h2::after,
     object-fit: contain;
 }
 
+.sns-list a {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+}
+
+.sns-mail-icon {
+    position: relative;
+    box-sizing: border-box;
+    width: 24px;
+    height: 18px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    border-radius: 3px;
+}
+
+.sns-mail-icon::before {
+    position: absolute;
+    top: -7px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
+    content: '';
+}
+
 /* Footer */
 footer {
     padding: 65px 0;
@@ -346,9 +438,20 @@ footer p {
     margin-top: 50px;
 }
 
+.pagination .arrow,
+.pagination .arrow a {
+    display: grid;
+    justify-items: center;
+}
+
 .pagination .arrow img {
     width: 100px;
-    cursor: pointer;
+}
+
+.pagination-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
 }
 
 .pagination .line {
@@ -474,6 +577,25 @@ footer p {
     margin-bottom: -30px;
 }
 
+@media (width < 780px) {
+    .home-visual .main_visual {
+        max-height: 220px;
+    }
+
+    .home-blog {
+        padding-top: 32px;
+    }
+
+    .home-blog h2 {
+        margin-bottom: 24px;
+    }
+
+    .home-blog .post .title {
+        font-size: 16px;
+        font-weight: 700;
+    }
+}
+
 /* SUMMARY セクション */
 .summary-section {
     margin-bottom: 90px;
@@ -547,7 +669,6 @@ footer p {
 
 /* スマホ用ドロワーメニュー */
 .sm {
-    display: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -556,6 +677,10 @@ footer p {
     z-index: 999;
     text-align: center;
     border-top: solid 0.5px rgba(255, 255, 255, 0.6);
+}
+
+.sm[hidden] {
+    display: none;
 }
 
 /* 404 */
@@ -625,11 +750,8 @@ footer p {
 }
 
 @media (min-width: 780px) {
-    .sm {
-        display: none;
-    }
-
-    .menu {
+    .sm,
+    .menu-toggle {
         display: none;
     }
 
@@ -645,6 +767,11 @@ footer p {
 
     .post {
         max-width: 100%;
+    }
+
+    .article-page .article-content {
+        max-width: 700px;
+        margin-inline: auto;
     }
 
     .profile-box {

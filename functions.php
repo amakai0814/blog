@@ -42,7 +42,9 @@ function mytheme_enqueue_scripts()
     // Google Fonts
     wp_enqueue_style(
         'my-googlefont',
-        'https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=swap'
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap',
+        array(),
+        null
     );
 
     // style.css
@@ -52,9 +54,6 @@ function mytheme_enqueue_scripts()
         array('my-reset', 'my-googlefont'),
         filemtime(get_theme_file_path('/style.css'))
     );
-
-    // jQuery
-    wp_enqueue_script('jquery');
 }
 add_action('wp_enqueue_scripts', 'mytheme_enqueue_scripts');
 

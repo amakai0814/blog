@@ -2,7 +2,7 @@
 
 <main>
     <section class="mv">
-        <img class="main_visual" src="<?php echo esc_url(get_theme_file_uri('/images/main_visual.jpg')); ?>" alt="メインビジュアル">
+        <?php get_template_part('template-parts/main-visual'); ?>
     </section>
 
     <!-- CATEGORY -->

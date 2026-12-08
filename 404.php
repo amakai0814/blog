@@ -35,7 +35,7 @@
             <h2>PROFILE</h2>
             <div class="profile-box">
                 <div class="selfie">
-                    <img src="<?php echo esc_url(get_theme_file_uri('/images/アセット 36.png')); ?>" alt="天野 海翔">
+                    <img src="<?php echo esc_url(get_theme_file_uri('/images/profile-photo.webp')); ?>" width="534" height="534" decoding="async" loading="lazy" alt="天野 海翔">
                 </div>
                 <div class="profile-detail">
                     <p class="info">
@@ -44,10 +44,7 @@
                         高校卒業後トライデントコンピュータ専門学校に入学、現在はWebデザイン学科として精進している。
                     </p>
                     <div class="profile-footer">
-                        <ul class="sns-list">
-                            <li><a href="#"><img src="<?php echo esc_url(get_theme_file_uri('/images/logo-white.png')); ?>" alt="X"></a></li>
-                            <li><a href="#"><img src="<?php echo esc_url(get_theme_file_uri('/images/Instagram_Glyph_White.png')); ?>" alt="Instagram"></a></li>
-                        </ul>
+                        <?php get_template_part('template-parts/profile-links'); ?>
                         <a href="<?php echo esc_url(home_url('/profile/')); ?>" class="sparkle-btn view-more">view more</a>
                     </div>
                 </div>
